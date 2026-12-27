@@ -37,7 +37,6 @@
   --color-badge-fill: #403728;
 
   --color-page: #211d12;
-  --photo-blur: 12px;
 
   --glass-fill: rgb(15 14 9 / 0.38);
   --glass-fill-solid: rgb(15 14 9 / 0.85);
@@ -86,7 +85,7 @@
 }
 
 /* Starting values only: js/reveal.js replaces --header-height with the header's real height. */
-@media (max-width: 52rem) {
+@media (max-width: 56rem) {
   :root {
     --header-height: 6.8rem;
   }
@@ -233,8 +232,6 @@ a:hover {
   isolation: isolate;
   overflow: hidden;
   background: var(--glass-fill);
-  -webkit-backdrop-filter: blur(6px) saturate(150%);
-  backdrop-filter: blur(6px) saturate(150%);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-panel);
   box-shadow: var(--glass-shadow);
@@ -290,6 +287,7 @@ a:hover {
 .site-nav__list {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-1);
   margin: 0 0 0 auto;
   padding: 0;
@@ -334,6 +332,32 @@ a:hover {
   .site-nav__link {
     --link-pad: var(--space-3);
     font-size: 1rem;
+  }
+}
+
+/* Resume button: a smaller .button that matches the nav links */
+.site-nav__list .site-nav__resume {
+  min-height: 2.25rem;
+  margin-left: var(--space-1);
+  padding: 0 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+}
+
+/* Phones: tighter links so all five items stay on one row */
+@media (max-width: 36rem) {
+  .site-nav__list {
+    gap: 0;
+  }
+
+  .site-nav__link {
+    --link-pad: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .site-nav__list .site-nav__resume {
+    padding: 0 0.55rem;
+    font-size: 0.875rem;
   }
 }
 
@@ -382,7 +406,7 @@ a:hover {
 }
 
 /* Narrow screens: name and icons on the first row, section links centered on the second */
-@media (max-width: 52rem) {
+@media (max-width: 56rem) {
   .site-nav__social {
     order: 1;
   }
@@ -1051,7 +1075,6 @@ a:hover {
 /* == 15. Fallbacks == */
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .panel,
   .button--glass,
   .site-header {
     background: var(--glass-fill-solid);
@@ -1176,8 +1199,7 @@ a:hover {
 
   .js .hero__photo {
     position: fixed;
-    inset: calc(-2 * var(--photo-blur));
-    filter: blur(calc(var(--photo-progress, 0) * var(--photo-blur)));
+    inset: 0;
     opacity: calc(1 - var(--photo-progress, 0));
   }
 
